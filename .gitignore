@@ -1,0 +1,22 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# build / debug / env
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# local scratch / research / demo-gen assets
+/docs/
+/tools/
+/preview-videos/

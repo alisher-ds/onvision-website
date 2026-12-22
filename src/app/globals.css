@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --bg: #0C0C0B;
+  --bg-elevated: #141412;
+  --fg: #ECEAE4;
+  --fg-muted: #8A877F;
+  --fg-subtle: #5E5C56;
+  --hairline: #262522;
+  --hairline-strong: #3A3833;
+  --accent: #D99B00;
+  --accent-logo: #F4BA1A;
+  --btn-bg: #ECEAE4;
+  --btn-fg: #0C0C0B;
+  --btn-hover: #FFFFFF;
+  --header-bg: rgba(12, 12, 11, 0.90);
+  --map-filter: grayscale(100%) invert(92%) contrast(92%) brightness(88%);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #FFFFFF;
+  --bg-elevated: #F6F5F1;
+  --fg: #111110;
+  --fg-muted: #5F5D57;
+  --fg-subtle: #8C8981;
+  --hairline: #E3E1DB;
+  --hairline-strong: #C9C6BE;
+  --accent: #D99B00;
+  --accent-logo: #E5A900;
+  --btn-bg: #111110;
+  --btn-fg: #FFFFFF;
+  --btn-hover: #2A2926;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --map-filter: grayscale(100%) contrast(96%) brightness(102%);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --font-serif: var(--font-newsreader), var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease;
+}
+
+header,
+footer,
+section,
+main,
+nav,
+a,
+button,
+input,
+textarea,
+div {
+  transition-property: background-color, border-color, color;
+  transition-duration: 350ms;
+  transition-timing-function: ease;
+}
+
+.font-editorial {
+  font-family: var(--font-newsreader), var(--font-lora), Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.optical-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+}
+
+.optical-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: left center;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms ease;
+}
+
+.optical-link:hover::after {
+  transform: scaleX(1.04);
+  opacity: 0.7;
+}
+
+.map-monochrome {
+  filter: var(--map-filter);
+  transition: filter 350ms ease;
+}
+
+/* Seamless infinite partner logo marquee */
+@keyframes onvision-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: onvision-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Theme-aware monochrome logo filters (crisp in BOTH dark and light modes) */
+html[data-theme="dark"] .partner-logo-mono {
+  filter: brightness(0) invert(1);
+}
+html[data-theme="light"] .partner-logo-mono {
+  filter: brightness(0);
+}
+
+html[data-theme="dark"] .partner-logo-layered {
+  filter: grayscale(100%) invert(1) brightness(1.15) contrast(1.08);
+}
+html[data-theme="light"] .partner-logo-layered {
+  filter: grayscale(100%) contrast(1.15);
+}
+
+/* Custom selection styling matching brand ochre */
+::selection {
+  background-color: var(--accent);
+  color: #0C0C0B;
+}
+
+/* Keep smooth animations respectful of user preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
